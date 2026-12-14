@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- 文字化けを防ぐため、文字コードをUTF-8に指定 -->
+  <meta charset="UTF-8">
+  <!-- スマホで画面幅に合わせて表示するための設定（これがないと文字が小さくなる） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>割り勘計算</title>
+
+  <!-- ===== ホーム画面に追加したときの設定 ===== -->
+  <!-- ホーム画面に表示される名前（短め） -->
+  <meta name="application-name" content="割り勘">
+  <!-- スマホ上部のバー（ステータスバー周り）の色 -->
+  <meta name="theme-color" content="#1d4ed8">
+  <!-- アイコン画像。ファイル1つで済むように、画像を文字（data URL）に変換して直接書き込んでいる。
+       中身は「青い四角に白い『割』の字」の192×192ピクセルの画像 -->
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+
+  <style>
+    /* ===== 見た目（デザイン）の設定 ===== */
+
+    /* すべての要素で、幅の計算に枠線や余白を含める（レイアウトが崩れにくくなる） */
+    * {
+      box-sizing: border-box;
+    }
+
+    /* ページ全体の設定 */
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: #f3f5f9;
+      color: #1f2937;
+    }
+
+    /* 中身をまとめる白いカード。PCで見ても横に広がりすぎないよう最大幅を決める */
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+
+    /* 入力欄のラベル（「合計金額」など） */
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    /* 入力欄1つぶんのまとまり */
+    .field {
+      margin-bottom: 20px;
+    }
+
+    /* 入力欄と単位（円・人）を横に並べる */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 入力欄そのもの。指で押しやすいよう高さを大きめにする */
+    input {
+      flex: 1;              /* 残りの幅いっぱいに広げる */
+      min-width: 0;
+      height: 56px;
+      font-size: 22px;      /* 16px以上にするとiPhoneで勝手にズームされない */
+      padding: 0 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      text-align: right;
+    }
+
+    /* 入力欄を選んでいるときは枠の色を変える */
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+
+    /* 「円」「人」の単位の文字 */
+    .unit {
+      font-size: 18px;
+      width: 1.5em;
+    }
+
+    /* 人数を増やす・減らす「＋」「−」ボタン */
+    .step-btn {
+      width: 56px;
+      height: 56px;
+      font-size: 26px;
+      border: none;
+      border-radius: 12px;
+      background: #e5edff;
+      color: #1d4ed8;
+      cursor: pointer;
+    }
+
+    /* ボタンを押した瞬間、少し色を濃くする */
+    .step-btn:active {
+      background: #c7d7fe;
+    }
+
+    /* 結果を表示する箱 */
+    .result {
+      margin-top: 8px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #eef6ff;
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    /* 1人あたりの金額。一番目立たせたいので大きく太く */
+    .result-amount {
+      font-size: 40px;
+      font-weight: bold;
+      color: #1d4ed8;
+      margin: 6px 0;
+      word-break: break-all;
+    }
+
+    /* 端数などの補足説明 */
+    .result-note {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* 入力が正しくないときのメッセージ（赤字） */
+    .error {
+      color: #dc2626;
+    }
+
+    /* リセットボタン */
+    .reset-btn {
+      display: block;
+      width: 100%;
+      height: 48px;
+      margin-top: 16px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #374151;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 画面に表示される部品（HTML） ===== -->
+  <div class="card">
+    <h1>🍽️ 割り勘計算</h1>
+
+    <!-- 合計金額の入力欄 -->
+    <div class="field">
+      <label for="total">合計金額</label>
+      <div class="input-row">
+        <!-- inputmode="numeric" でスマホに数字キーボードを出す -->
+        <input id="total" type="number" inputmode="numeric" min="0" placeholder="例：12000">
+        <span class="unit">円</span>
+      </div>
+    </div>
+
+    <!-- 人数の入力欄（−と＋のボタン付き） -->
+    <div class="field">
+      <label for="people">人数</label>
+      <div class="input-row">
+        <button class="step-btn" id="minus" type="button" aria-label="1人減らす">−</button>
+        <input id="people" type="number" inputmode="numeric" min="1" value="2">
+        <button class="step-btn" id="plus" type="button" aria-label="1人増やす">＋</button>
+        <span class="unit">人</span>
+      </div>
+    </div>
+
+    <!-- 計算結果を表示する場所（中身はJavaScriptで書き換える） -->
+    <div class="result">
+      <div class="result-label">1人あたり</div>
+      <div class="result-amount" id="amount">— 円</div>
+      <div class="result-note" id="note">合計金額を入力してください</div>
+    </div>
+
+    <button class="reset-btn" id="reset" type="button">リセット</button>
+  </div>
+
+  <script>
+    // ===== 動き（JavaScript）の設定 =====
+
+    // HTMLの部品を、id を使って取り出し、変数に入れておく
+    const totalInput  = document.getElementById("total");   // 合計金額の入力欄
+    const peopleInput = document.getElementById("people");  // 人数の入力欄
+    const amountText  = document.getElementById("amount");  // 1人あたりの金額を出す場所
+    const noteText    = document.getElementById("note");    // 補足説明を出す場所
+
+    // 数字を「12,000」のように3桁ごとのカンマ付きにする関数
+    function formatYen(number) {
+      return number.toLocaleString("ja-JP");
+    }
+
+    // 割り勘を計算して、結果を画面に表示する関数
+    function calculate() {
+      // 入力欄の文字を数値に変換する（空欄なら NaN＝「数ではない」になる）
+      const total  = Number(totalInput.value);
+      const people = Number(peopleInput.value);
+
+      // エラー表示の赤字をいったん解除する
+      noteText.classList.remove("error");
+
+      // 合計金額が空・0以下のときは、案内を出して終わり
+      if (totalInput.value === "" || total <= 0) {
+        amountText.textContent = "— 円";
+        noteText.textContent = "合計金額を入力してください";
+        return; // ここで関数を終了（下の計算はしない）
+      }
+
+      // 人数が1未満、または小数（1.5人など）のときはエラー
+      if (!Number.isInteger(people) || people < 1) {
+        amountText.textContent = "— 円";
+        noteText.textContent = "人数は1以上の整数で入力してください";
+        noteText.classList.add("error");
+        return;
+      }
+
+      // 1人あたりの金額を計算する
+      // Math.ceil は「切り上げ」。1円未満が出ても、全員が払えば合計に足りるようにする
+      const perPerson = Math.ceil(total / people);
+
+      // 全員が払った合計と、もとの合計金額との差（＝余るお金）
+      const collected = perPerson * people;
+      const extra = collected - total;
+
+      // 画面に表示する
+      amountText.textContent = formatYen(perPerson) + " 円";
+
+      if (extra === 0) {
+        // ぴったり割り切れたとき
+        noteText.textContent = "ぴったり割り切れました 🎉";
+      } else {
+        // 割り切れなかったとき（切り上げたので少し余る）
+        noteText.textContent =
+          "1円未満を切り上げています。全員が払うと " +
+          formatYen(collected) + " 円で、" + formatYen(extra) + " 円余ります。";
+      }
+    }
+
+    // 入力欄に文字が打たれるたびに、自動で計算し直す
+    totalInput.addEventListener("input", calculate);
+    peopleInput.addEventListener("input", calculate);
+
+    // 「−」ボタンを押したら人数を1減らす（1人より少なくはしない）
+    document.getElementById("minus").addEventListener("click", function () {
+      const current = Number(peopleInput.value) || 1;
+      peopleInput.value = Math.max(1, current - 1);
+      calculate();
+    });
+
+    // 「＋」ボタンを押したら人数を1増やす
+    document.getElementById("plus").addEventListener("click", function () {
+      const current = Number(peopleInput.value) || 0;
+      peopleInput.value = current + 1;
+      calculate();
+    });
+
+    // 「リセット」ボタンを押したら最初の状態に戻す
+    document.getElementById("reset").addEventListener("click", function () {
+      totalInput.value = "";
+      peopleInput.value = 2;
+      calculate();
+      totalInput.focus(); // すぐ金額を打ち込めるように入力欄を選んだ状態にする
+    });
+  </script>
+</body>
+</html>
